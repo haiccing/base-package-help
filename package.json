@@ -7,7 +7,11 @@
   "main": "main.js",
   "modules": [
     "pear-full-square/mrepo-base-help",
+    "pear-full-square/mrepo-base-info",
     "pear-full-square/pkgm-base-check"
+  ],
+  "principal": [
+    "pear-full-square/mrepo-base-help"
   ],
   "template": {
     "repository": "haiccing/base-docs-package",

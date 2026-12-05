@@ -1,16 +1,35 @@
-# scene: the host in service
-. boot/deploy host haiccing/base-component-haicc
-# step: any command, the flag last: answered, not run
-host crud/read swarms --flags help
-# expect: "help":"crud/read swarms"
-# step: at the root, as the command line writes it there
-. boot/deploy docs haiccing/base-component-docs --flags help
-# expect: "help":"boot/deploy docs haiccing/base-component-docs"
-. crud/read .
-# expect: "children":["host"]
+# step: any command, the flag last: answered where it would run, not run; where it stands, what is offered there
+. boot/deploy rt haiccing/base-package-runtime --flags help
+# expect: boot/deploy rt haiccing/base-package-runtime:
+# expect: Taken here, now.
+# expect: Where: rt, in main of
+# expect: nothing there.
+# expect: Offered here: boot (deploy, redeploy, teardown)
 # step: the same, asked directly: the command's <protocol>/<action> and arguments after the URI
-host help/annotate swarms crud/read
-# expect: "help":"crud/read swarms"
+. help/annotate rt boot/deploy haiccing/base-package-runtime
+# expect: To run it: boot/deploy rt haiccing/base-package-runtime
+# step: an argument missing: refused here, said with its arguments
+. boot/deploy rt --flags help
+# expect: Refused here: missing argument: package.
+# step: no command, a position described: the root, each action offered there a line
+. help .
+# expect: Where: ., in main of
+# expect: the root of main.
+# expect: - help/annotate [command] [arguments]:
+# step: no command, a position with nothing there: what is offered there all the same
+. help nowhere
+# expect: Where: nowhere, in main of
+# expect: nothing there.
+# expect: - boot/deploy package:
+# step: a link: a child deployed at rt, its position described
+. boot/deploy rt haiccing/base-package-runtime
+# expect: Deployed rt
+. help rt
+# expect: a link to
+# step: through the link: said, not read across; the command to ask there
+. help rt/x
+# expect: rt is a link to
+# expect: To ask there: haicc rt help x
 # step: its page, to read more
-host info/get haiccing/base-package-crud/read
-# expect: "keyword":"haiccing/base-package-crud/read"
+. info/get haiccing/base-package-boot/deploy
+# expect: haiccing/base-package-boot/deploy:
